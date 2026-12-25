@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+sqlalchemy>=2.0
+psycopg2-binary
+pydantic[email]
+pydantic-settings
+pyjwt
+bcrypt
+python-multipart
+redis
+langgraph
+langchain-groq
+langchain-core
+httpx

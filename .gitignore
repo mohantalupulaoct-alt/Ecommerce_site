@@ -1,0 +1,16 @@
+# Secrets: never commit these (commit .env.example instead)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Misc
+*.zip
+.DS_Store
+.vscode/
+.idea/

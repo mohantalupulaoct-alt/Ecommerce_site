@@ -1,0 +1,48 @@
+# Three containers that start together: the API, Postgres, Redis.
+# Works on a fresh clone with NO setup. To use your own secrets / Groq key, put them in a `.env`
+# file next to this one (or export them in your shell): compose reads them automatically.
+# Syntax ${NAME:-default} means "use $NAME if set, otherwise the default".
+services:
+
+  api:
+    build: .                      # build an image from ./Dockerfile
+    ports:
+      - "8000:8000"               # your PC's port 8000 -> container's port 8000
+    environment:
+      DATABASE_URL: postgresql+psycopg2://shop:shop@db:5432/shop   # "db" = the service name below
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-0123456789abcdef}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-whsec_dev_only_change_me}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@shop.com}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}        # empty = chat falls back to a human ticket
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+    depends_on:                   # start only after db and redis report "healthy"
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: postgres:16            # ready-made image from Docker Hub, nothing to install
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+      POSTGRES_DB: shop
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # keeps the data when the container is removed
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shop -d shop"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

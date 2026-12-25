@@ -1,0 +1,8 @@
+# Files that must NOT be copied into the image
+.env
+.git
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.zip

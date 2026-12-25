@@ -1,0 +1,95 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🛒 Shop</h1>
+    <div id="who" hidden>
+      <span id="whoText"></span>
+      <button class="link" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- shows the result (or error) of the last action -->
+  <p id="msg"></p>
+
+  <!-- 1. LOGIN / REGISTER -->
+  <section id="authBox" class="card narrow">
+    <h2>Login or register</h2>
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password (min 8 characters)">
+    <div class="row">
+      <button onclick="doLogin()">Login</button>
+      <button class="ghost" onclick="doRegister()">Register</button>
+    </div>
+    <p class="hint">Registering with the admin email from <code>.env</code> makes you admin.</p>
+  </section>
+
+  <!-- 2. THE APP (visible after login) -->
+  <main id="app" hidden>
+    <nav>
+      <button data-tab="shop" onclick="show('shop')">Shop</button>
+      <button data-tab="cart" onclick="show('cart')">Cart</button>
+      <button data-tab="orders" onclick="show('orders')">Orders</button>
+      <button data-tab="chat" onclick="show('chat')">Support chat</button>
+      <button data-tab="staff" onclick="show('staff')" id="navStaff" hidden>Staff</button>
+      <button data-tab="admin" onclick="show('admin')" id="navAdmin" hidden>Admin</button>
+    </nav>
+
+    <section id="tab-shop" class="card">
+      <h2>Products</h2>
+      <div id="products"></div>
+    </section>
+
+    <section id="tab-cart" class="card" hidden>
+      <h2>My cart</h2>
+      <div id="cart"></div>
+    </section>
+
+    <section id="tab-orders" class="card" hidden>
+      <h2>My orders</h2>
+      <div id="orders"></div>
+    </section>
+
+    <section id="tab-chat" class="card" hidden>
+      <h2>Support assistant</h2>
+      <p class="hint">Try: "what's in my cart?", "where is my order?", "refund order 3".</p>
+      <div id="chatLog"></div>
+      <div class="row">
+        <input id="chatInput" maxlength="500" placeholder="Type a message…" onkeydown="if(event.key==='Enter') sendChat()">
+        <button onclick="sendChat()">Send</button>
+      </div>
+    </section>
+
+    <section id="tab-staff" class="card" hidden>
+      <h2>Open tickets (human review)</h2>
+      <div id="tickets"></div>
+    </section>
+
+    <section id="tab-admin" class="card" hidden>
+      <h2>Add product</h2>
+      <div class="row">
+        <input id="pName" placeholder="Name">
+        <input id="pPrice" type="number" step="0.01" min="0.01" placeholder="Price ₹">
+        <input id="pStock" type="number" min="0" placeholder="Stock">
+        <button onclick="addProduct()">Add</button>
+      </div>
+      <h2>Change a user's role</h2>
+      <div class="row">
+        <input id="roleUserId" type="number" placeholder="User id">
+        <select id="roleValue">
+          <option>customer</option><option>support</option><option>admin</option>
+        </select>
+        <button onclick="setRole()">Set role</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
