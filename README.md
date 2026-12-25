@@ -4,15 +4,15 @@ A small e-commerce backend built to solve the problems real shops hit: **double 
 
 **Stack:** FastAPI · PostgreSQL · Redis · LangGraph + Groq · Docker Compose · plain JS frontend
 
-> ▶️ **[Watch the 3-minute demo](./assets/demo.mp4)**
+> ▶️ **[Watch the 3-minute demo](https://www.youtube.com/watch?v=RyAmEayC30M)**
 
 ---
 
 ## Run it (needs only Docker)
 
 ```bash
-git clone https://github.com/mohantalupulaoct-alt/YOUR-REPO-NAME.git
-cd YOUR-REPO-NAME
+git clone https://github.com/mohantalupulaoct-alt/Ecommerce_site
+cd Ecommerce_site
 docker compose up --build
 ```
 
