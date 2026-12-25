@@ -4,7 +4,7 @@ A small e-commerce backend built to solve the problems real shops hit: **double 
 
 **Stack:** FastAPI · PostgreSQL · Redis · LangGraph + Groq · Docker Compose · plain JS frontend
 
-> ▶️ **[Watch the 3-minute demo](https://www.youtube.com/watch?v=Mxhd3eHRF8E)**
+> ▶️ **[Watch the 1-minute demo](https://www.youtube.com/watch?v=Mxhd3eHRF8E)**
 
 ---
 
@@ -28,7 +28,7 @@ docker compose up --build
 Without a key everything works except AI replies: chat messages are safely handed to a human ticket instead.
 
 ### Try it in 2 minutes
-1. **Register** with `admin@shop.com`. This email becomes the admin. Open **Admin** and add a product.
+1. **Register** with `admin@shop.com` and `password123`. This email becomes the admin. Open **Admin** and add a product.
 2. **Logout, register a second user**, add the product to the cart and click **Checkout**. The order is `pending payment`.
 3. The payment provider confirms by webhook. Simulate it with the command shown on the Orders tab:
    `docker compose exec api python scripts/simulate_provider.py pay <payment_ref> <amount_paise>`
@@ -112,10 +112,3 @@ Dockerfile · docker-compose.yml
 
 Run without Docker: install Postgres and Redis, `pip install -r requirements.txt`, copy `.env.example` to `.env`, then `uvicorn app.main:app`.
 
-## Known limitations (what I'd do next)
-
-- Tables are created at startup with `create_all`. A real deployment would use Alembic migrations.
-- Refunds and the payment provider are **simulated**. A real build would call the provider's refund API from a background job.
-- Chat is stateless per message, with no conversation memory yet.
-- No automated test suite in the repo yet. Concurrency (20 buyers / 5 items, duplicate webhooks, double refunds) was verified with parallel-request scripts.
-- Login tokens are kept in `localStorage`, which is fine for a demo but not for production.
