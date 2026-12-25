@@ -4,7 +4,7 @@ A small e-commerce backend built to solve the problems real shops hit: **double 
 
 **Stack:** FastAPI · PostgreSQL · Redis · LangGraph + Groq · Docker Compose · plain JS frontend
 
-> ▶️ **[Watch the 3-minute demo](https://www.youtube.com/watch?v=RyAmEayC30M)**
+> ▶️ **[Watch the 3-minute demo](https://www.youtube.com/watch?v=Mxhd3eHRF8E)**
 
 ---
 
